@@ -11,6 +11,9 @@ type Mode = "phone" | "tablet" | "desktop";
 
 export const PHONE_QUERY = "(max-width: 760px), (max-height: 500px) and (pointer: coarse)";
 const SKILLS_VIEW_KEY = "nicha-skills-view";
+/** Smallest size a window can be resized to, in page px */
+const MIN_W = 260;
+const MIN_H = 140;
 
 /**
  * Drives the desktop: opening/closing/dragging windows, the default layout per screen size,
@@ -77,6 +80,9 @@ export function useWindowManager() {
     function clamp(w: HTMLElement) {
       if (mode === "phone" || !isOpen(w)) return;
       const { W, H } = area();
+      // a window resized on a bigger screen shrinks back to fit a smaller one
+      if (w.style.width && w.offsetWidth > W - 8) w.style.width = Math.max(MIN_W, W - 8) + "px";
+      if (w.style.height && w.offsetHeight > H - 8) w.style.height = Math.max(MIN_H, H - 8) + "px";
       place(
         w,
         Math.max(0, Math.min(W - Math.min(w.offsetWidth, W), w.offsetLeft)),
@@ -158,6 +164,7 @@ export function useWindowManager() {
       for (const [id, x, width] of items) {
         const w = $(id);
         w.style.width = width ? width + "px" : "";
+        w.style.height = "";
         setOpen(w, true);
         if (y + w.offsetHeight > H - 10) {
           setOpen(w, false);
@@ -175,7 +182,7 @@ export function useWindowManager() {
     function arrange() {
       wins.forEach((w) => {
         setOpen(w, false);
-        w.style.width = w.style.left = w.style.top = "";
+        w.style.width = w.style.height = w.style.left = w.style.top = "";
         delete w.dataset.placed;
       });
       cascade = 0;
@@ -305,6 +312,62 @@ export function useWindowManager() {
           bar.addEventListener("pointermove", move);
           bar.addEventListener("pointerup", up, { once: true });
           bar.addEventListener("pointercancel", up, { once: true });
+        },
+        { signal },
+      );
+    });
+
+    // resize windows from any edge or corner; the dragged edges move, the opposite ones stay put
+    document.querySelectorAll<HTMLElement>("[data-resize]").forEach((handle) => {
+      handle.addEventListener(
+        "pointerdown",
+        (e) => {
+          if (mode === "phone") return;
+          e.preventDefault();
+          const w = handle.closest<HTMLElement>(".win")!;
+          const dir = handle.dataset.resize!;
+          const k = zoom();
+          const { W, H } = area();
+          const sx = e.clientX / k;
+          const sy = e.clientY / k;
+          const l0 = w.offsetLeft;
+          const t0 = w.offsetTop;
+          const w0 = w.offsetWidth;
+          const h0 = w.offsetHeight;
+          const label = w.querySelector<HTMLElement>("[data-size]")!;
+          const showSize = () => (label.textContent = `${w.offsetWidth} × ${w.offsetHeight}`);
+          handle.setPointerCapture(e.pointerId);
+          document.body.style.cursor = getComputedStyle(handle).cursor;
+          document.body.style.userSelect = "none";
+          w.dataset.resizing = "";
+          showSize();
+          const move = (ev: PointerEvent) => {
+            userArranged = true;
+            hideTip();
+            const dx = ev.clientX / k - sx;
+            const dy = ev.clientY / k - sy;
+            if (dir.includes("e")) w.style.width = Math.max(MIN_W, Math.min(W - l0 - 4, w0 + dx)) + "px";
+            if (dir.includes("s")) w.style.height = Math.max(MIN_H, Math.min(H - t0 - 4, h0 + dy)) + "px";
+            if (dir.includes("w")) {
+              const l = Math.max(0, Math.min(l0 + w0 - MIN_W, l0 + dx));
+              w.style.left = l + "px";
+              w.style.width = l0 + w0 - l + "px";
+            }
+            if (dir.includes("n")) {
+              const t = Math.max(0, Math.min(t0 + h0 - MIN_H, t0 + dy));
+              w.style.top = t + "px";
+              w.style.height = t0 + h0 - t + "px";
+            }
+            showSize();
+          };
+          const up = () => {
+            handle.removeEventListener("pointermove", move);
+            delete w.dataset.resizing;
+            document.body.style.cursor = document.body.style.userSelect = "";
+          };
+          handle.addEventListener("pointermove", move);
+          handle.addEventListener("pointerup", up, { once: true });
+          handle.addEventListener("pointercancel", up, { once: true });
         },
         { signal },
       );

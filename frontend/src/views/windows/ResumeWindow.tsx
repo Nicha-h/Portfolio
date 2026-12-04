@@ -42,7 +42,7 @@ export default function ResumeWindow() {
       widthClassName="w-[580px]"
       contentClassName="overscroll-contain"
     >
-      <div className="flex justify-between items-start gap-3 pb-2.5 border-b-2 border-dashed border-dash phone:flex-col-reverse">
+      <div className="flex justify-between items-start gap-3 pb-2.5 border-b-2 border-dashed border-dash @max-[460px]:flex-col-reverse">
         <div>
           <WindowHeading className="text-[24px] mb-0.5">{profile.name}</WindowHeading>
           <p className="text-soft text-[13px] [&_a]:text-link [&_a]:font-medium">
@@ -151,11 +151,11 @@ export default function ResumeWindow() {
       />
 
       <SectionTitle>Technical skills</SectionTitle>
-      <dl className="grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1 text-[14px] phone:grid-cols-1 phone:gap-0">
+      <dl className="grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1 text-[14px] @max-[460px]:grid-cols-1 @max-[460px]:gap-0">
         {technicalSkills.map(([term, detail]) => (
           <div key={term} className="contents">
             <dt className="font-bold">{term}</dt>
-            <dd className="phone:mb-1.5">{detail}</dd>
+            <dd className="@max-[460px]:mb-1.5">{detail}</dd>
           </div>
         ))}
       </dl>

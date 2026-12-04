@@ -9,7 +9,8 @@ export function ProjectsFolderWindow() {
   return (
     <Window id="projects" taskTitle="projects" barLabel="projects/" closeLabel="close projects" theme="alt">
       <p className="text-soft text-[13px] mb-[10px]">{projects.length} items · open one for details</p>
-      <div className="grid grid-cols-2 gap-2.5 phone:grid-cols-1">
+      {/* as many tile columns as the window's width allows */}
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-2.5 @max-[400px]:grid-cols-1">
         {projects.map((project) => (
           <button
             key={project.id}
@@ -75,13 +76,15 @@ function ProjectWindow({ project }: { project: PortfolioProject }) {
       theme={project.theme}
       backToProjects
       widthClassName={screenshot ? "w-[500px]" : undefined}
+      // widened far enough, the snapshot moves beside the details
+      contentClassName={screenshot ? "@min-[720px]:grid @min-[720px]:grid-cols-[minmax(0,1.15fr)_1fr] @min-[720px]:gap-x-5 @min-[720px]:items-start" : ""}
     >
       {screenshot && (
         <button
           type="button"
           data-open={shotId(project)}
           aria-label={`enlarge snapshot of ${project.heading}`}
-          className="block w-full mb-3 cursor-zoom-in"
+          className="block w-full mb-3 cursor-zoom-in @min-[720px]:sticky @min-[720px]:top-0"
         >
           {/* unoptimized: the Cloudflare deploy has no image-resizing binding; the file is already small */}
           <Image
@@ -92,18 +95,20 @@ function ProjectWindow({ project }: { project: PortfolioProject }) {
           />
         </button>
       )}
-      <WindowHeading>{project.heading}</WindowHeading>
-      <div className="text-soft text-[13px]">{project.meta}</div>
-      <Badge icon={badge.icon}>
-        {badge.text}
-        {badge.link && (
-          <a href={badge.link.href} target="_blank" rel="noopener">
-            {badge.link.label}
-          </a>
-        )}
-      </Badge>
-      <Bullets items={project.bullets} />
-      <Chips items={project.chips} label="tech used" />
+      <div>
+        <WindowHeading>{project.heading}</WindowHeading>
+        <div className="text-soft text-[13px]">{project.meta}</div>
+        <Badge icon={badge.icon}>
+          {badge.text}
+          {badge.link && (
+            <a href={badge.link.href} target="_blank" rel="noopener">
+              {badge.link.label}
+            </a>
+          )}
+        </Badge>
+        <Bullets items={project.bullets} />
+        <Chips items={project.chips} label="tech used" />
+      </div>
     </Window>
   );
 }

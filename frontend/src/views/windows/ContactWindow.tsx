@@ -19,7 +19,8 @@ export default function ContactWindow() {
   return (
     <Window id="contact" taskTitle="contact" barLabel="contact" closeLabel="close contact" theme="alt">
       <WindowHeading>say hi!</WindowHeading>
-      <div className="grid gap-2 mt-3">
+      {/* links sit side by side once the window is wide enough */}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-2 mt-3 @max-[300px]:grid-cols-1">
         {links.map(({ icon: Icon, color, href, label, external }) => (
           <a
             key={href}

@@ -1,6 +1,7 @@
-// Public base URL of the deployed site, used for canonical URLs, Open Graph and the sitemap.
-// Read at build time, so set SITE_URL when building (see the root Dockerfile).
-export const siteUrl = (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+const PRODUCTION_URL = "https://nicha.dev";
+export const siteUrl = (
+  process.env.SITE_URL ?? (process.env.NODE_ENV === "production" ? PRODUCTION_URL : "http://localhost:3000")
+).replace(/\/$/, "");
 
 export const profile = {
   name: "Nicha Hongsrimuang",

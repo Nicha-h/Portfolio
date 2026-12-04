@@ -42,7 +42,8 @@ export default function ResumeWindow() {
       widthClassName="w-[580px]"
       contentClassName="overscroll-contain"
     >
-      <div className="flex justify-between items-start gap-3 pb-2.5 border-b-2 border-dashed border-dash @max-[460px]:flex-col-reverse">
+      <div className="flex justify-between items-start gap-3 pb-2.5 
+      border-b-2 border-dashed border-dash @max-[460px]:flex-col-reverse">
         <div>
           <WindowHeading className="text-[24px] mb-0.5">{profile.name}</WindowHeading>
           <p className="text-soft text-[13px] [&_a]:text-link [&_a]:font-medium">

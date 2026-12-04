@@ -76,7 +76,6 @@ export default function SkillsWindow() {
         ))}
       </div>
 
-      {/* Collapsed rather than display:none, so Chrome's find-in-page can still reach it (hidden="until-found") */}
       <div
         id="skill-list"
         data-collapsed=""

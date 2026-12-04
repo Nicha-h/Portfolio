@@ -5,7 +5,6 @@ import * as schema from "../models/index.js";
 
 let db: NeonHttpDatabase<typeof schema> | undefined;
 
-// Created lazily so the server can boot before DATABASE_URL is configured.
 export function getDb() {
   if (!db) {
     if (!env.databaseUrl) {

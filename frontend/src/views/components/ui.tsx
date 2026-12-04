@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import PixelIcon from "./PixelIcon";
 import type { PixelIconName } from "./pixelIcons";
 
-/** Pixel-font section heading used inside windows */
 export function WindowHeading({ className = "text-[20px] mb-1", children }: { className?: string; children: ReactNode }) {
   return <h2 className={`font-pixel font-semibold ${className}`}>{children}</h2>;
 }

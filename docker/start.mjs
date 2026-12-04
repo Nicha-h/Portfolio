@@ -1,5 +1,3 @@
-// Runs the backend and the Next.js server in one container.
-// If either process exits, the other is stopped so the platform restarts the container.
 import { spawn } from "node:child_process";
 import path from "node:path";
 

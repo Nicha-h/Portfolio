@@ -3,9 +3,7 @@ export type SkillTone = "dark" | "sky" | "mint" | "pink" | "lilac";
 export interface Skill {
   name: string;
   tone?: SkillTone;
-  /** Simple Icons glyph, drawn on a 24x24 viewBox */
   icon?: { fill: string; path: string };
-  /** Short label shown instead of a logo */
   text?: string;
 }
 

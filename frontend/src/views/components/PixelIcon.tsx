@@ -1,6 +1,5 @@
 import { palette, pixelIcons, type PixelIconName } from "./pixelIcons";
 
-// Merge each row's same-colour pixels into one rect so the SVG stays small
 function toRects(rows: string[]) {
   const rects: { x: number; y: number; w: number; fill: string }[] = [];
   rows.forEach((row, y) => {
@@ -19,12 +18,10 @@ const cache = new Map<PixelIconName, ReturnType<typeof toRects>>();
 
 interface PixelIconProps {
   name: PixelIconName;
-  /** Rendered size in px; keep to multiples of 16 (or 16 itself) so pixels stay crisp */
   size?: number;
   className?: string;
 }
 
-/** Decorative 16x16 pixel-art icon */
 export default function PixelIcon({ name, size = 16, className = "" }: PixelIconProps) {
   if (!cache.has(name)) cache.set(name, toRects(pixelIcons[name]));
   return (

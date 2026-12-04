@@ -3,7 +3,6 @@ import { profile } from "@/models/profile";
 import PixelIcon from "./PixelIcon";
 import type { PixelIconName } from "./pixelIcons";
 
-/** Home-screen cards; only shown on phones */
 const widget =
   "widget hidden phone:block relative bg-win border-2 border-edge rounded-[18px] shadow-5 text-ink no-underline font-normal";
 

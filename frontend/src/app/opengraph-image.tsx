@@ -5,7 +5,6 @@ export const alt = profile.title;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Social preview card in the portfolio's desktop style: a window on the pastel wallpaper
 export default function OpengraphImage() {
   return new ImageResponse(
     (

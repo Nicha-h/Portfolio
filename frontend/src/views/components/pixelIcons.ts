@@ -1,19 +1,17 @@
-// 16x16 pixel-art icons. Each row is 16 characters; "." is transparent and every other
-// character is a palette key.
 export const palette: Record<string, string> = {
-  k: "#24203a", // ink outline
+  k: "#24203a",
   w: "#ffffff",
-  c: "#fff3c4", // cream
-  y: "#ffe98a", // sun
-  Y: "#f5c542", // folder gold
-  p: "#ff7eb6", // pink
-  r: "#e8556b", // toolbox red
-  l: "#e3ddff", // lilac
-  b: "#5a48e8", // purple
-  m: "#3cc58b", // mint
-  S: "#8a90a6", // text lines
-  o: "#d98c4a", // bronze
-  s: "#c9cfdd", // silver
+  c: "#fff3c4",
+  y: "#ffe98a",
+  Y: "#f5c542",
+  p: "#ff7eb6",
+  r: "#e8556b",
+  l: "#e3ddff",
+  b: "#5a48e8",
+  m: "#3cc58b",
+  S: "#8a90a6",
+  o: "#d98c4a",
+  s: "#c9cfdd",
 };
 
 export const pixelIcons = {

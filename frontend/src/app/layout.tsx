@@ -70,7 +70,6 @@ export const viewport: Viewport = {
   themeColor: profile.themeColor,
 };
 
-// Without JavaScript the desktop can't open windows, so show every window as a readable page instead
 const noScriptCss = `
   body { overflow: auto; height: auto; }
   .desktop { position: static; padding: 16px; display: grid; gap: 18px; max-width: 720px; margin: 0 auto 70px; }
@@ -86,7 +85,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <noscript dangerouslySetInnerHTML={{ __html: `<style>${noScriptCss}</style>` }} />
       </head>
-      {/* browser extensions (e.g. Grammarly) add attributes to body before React hydrates */}
       <body suppressHydrationWarning>{children}</body>
     </html>
   );

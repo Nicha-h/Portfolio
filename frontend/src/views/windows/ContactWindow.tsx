@@ -6,7 +6,6 @@ import type { PixelIconName } from "../components/pixelIcons";
 import Window from "../components/Window";
 import { WindowHeading } from "../components/ui";
 
-// Own icons are PixelIconName; brand logos come from pixelarticons (24x24 grid)
 type BrandIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
 const links: { icon: PixelIconName | BrandIcon; color?: string; href: string; label: string; external: boolean }[] = [
@@ -19,7 +18,6 @@ export default function ContactWindow() {
   return (
     <Window id="contact" taskTitle="contact" barLabel="contact" closeLabel="close contact" theme="alt">
       <WindowHeading>say hi!</WindowHeading>
-      {/* links sit side by side once the window is wide enough */}
       <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-2 mt-3 @max-[300px]:grid-cols-1">
         {links.map(({ icon: Icon, color, href, label, external }) => (
           <a

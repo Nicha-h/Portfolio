@@ -9,7 +9,6 @@ export function ProjectsFolderWindow() {
   return (
     <Window id="projects" taskTitle="projects" barLabel="projects/" closeLabel="close projects" theme="alt">
       <p className="text-soft text-[13px] mb-[10px]">{projects.length} items · open one for details</p>
-      {/* as many tile columns as the window's width allows */}
       <div className="grid grid-cols-[repeat(auto-fill,minmax(180px,1fr))] gap-2.5 @max-[400px]:grid-cols-1">
         {projects.map((project) => (
           <button
@@ -33,10 +32,8 @@ export function ProjectsFolderWindow() {
   );
 }
 
-/** Window id for a project's enlarged snapshot; not "p-" so it isn't placed beside the projects folder */
 const shotId = (project: PortfolioProject) => `shot-${project.id.replace(/^p-/, "")}`;
 
-/** The project's snapshot at a large size, in its own desktop window */
 function ScreenshotWindow({ project }: { project: PortfolioProject }) {
   const { screenshot } = project;
   if (!screenshot) return null;
@@ -49,7 +46,6 @@ function ScreenshotWindow({ project }: { project: PortfolioProject }) {
       theme={project.theme}
       widthClassName="w-[900px]"
       paddingClassName="p-3"
-      // on phones the whole shot fits the sheet, centred; it's biggest with the phone turned sideways
       contentClassName="phone:flex phone:flex-col phone:items-center phone:justify-center phone:gap-3"
     >
       <Image
@@ -76,7 +72,6 @@ function ProjectWindow({ project }: { project: PortfolioProject }) {
       theme={project.theme}
       backToProjects
       widthClassName={screenshot ? "w-[500px]" : undefined}
-      // widened far enough, the snapshot moves beside the details
       contentClassName={screenshot ? "@min-[720px]:grid @min-[720px]:grid-cols-[minmax(0,1.15fr)_1fr] @min-[720px]:gap-x-5 @min-[720px]:items-start" : ""}
     >
       {screenshot && (
@@ -86,7 +81,6 @@ function ProjectWindow({ project }: { project: PortfolioProject }) {
           aria-label={`enlarge snapshot of ${project.heading}`}
           className="block w-full mb-3 cursor-zoom-in @min-[720px]:sticky @min-[720px]:top-0"
         >
-          {/* unoptimized: the Cloudflare deploy has no image-resizing binding; the file is already small */}
           <Image
             src={screenshot.src}
             alt={screenshot.alt}

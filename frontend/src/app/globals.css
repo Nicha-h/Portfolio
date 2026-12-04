@@ -1,9 +1,7 @@
 @import "tailwindcss";
 
-/* The design applies :hover on every device, not only ones with a hover-capable pointer */
 @custom-variant hover (&:hover);
 
-/* Breakpoints from the design. Order matters: later variants win, phone overrides everything. */
 @custom-variant coarse (@media (pointer: coarse));
 @custom-variant tablet (@media (min-width: 761px) and (max-width: 1100px));
 @custom-variant narrow (@media (max-width: 1100px));
@@ -81,10 +79,6 @@
       radial-gradient(circle at 85% 75%, var(--color-wall3), transparent 45%),
       linear-gradient(160deg, var(--color-wall1), #d9c8ff);
   }
-  /* The design is sized in px for laptop screens; scale it up on big monitors so it doesn't look tiny.
-     1.25 on a 1080p monitor gives the same layout as a 1080p laptop at Windows' 125% scaling.
-     useWindowManager measures the zoomed page, so dragging and placement keep working.
-     --zoom lets vw/dvh sizes (which ignore zoom) be divided back down to page px. */
   @media (min-width: 1600px) and (min-height: 820px) {
     html {
       zoom: 1.125;
@@ -118,7 +112,6 @@
     text-decoration: underline;
     text-underline-offset: 2px;
   }
-  /* browser default; the Tailwind preflight would make buttons inherit the body line-height */
   button {
     line-height: normal;
   }

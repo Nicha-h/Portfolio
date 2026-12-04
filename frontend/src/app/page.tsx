@@ -2,7 +2,6 @@ import { profile, siteUrl } from "@/models/profile";
 import { skillGroups } from "@/models/skills";
 import HomeView from "@/views/HomeView";
 
-// schema.org structured data describing the person this portfolio belongs to
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",

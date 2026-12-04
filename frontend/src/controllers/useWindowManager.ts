@@ -11,15 +11,9 @@ type Mode = "phone" | "tablet" | "desktop";
 
 export const PHONE_QUERY = "(max-width: 760px), (max-height: 500px) and (pointer: coarse)";
 const SKILLS_VIEW_KEY = "nicha-skills-view";
-/** Smallest size a window can be resized to, in page px */
 const MIN_W = 260;
 const MIN_H = 140;
 
-/**
- * Drives the desktop: opening/closing/dragging windows, the default layout per screen size,
- * the taskbar, the skill tooltips and the clock. Windows are server-rendered `.win` elements;
- * this hook works on them directly so their content stays in the initial HTML.
- */
 export function useWindowManager() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [topId, setTopId] = useState<string | null>(null);
@@ -49,19 +43,16 @@ export function useWindowManager() {
       else delete w.dataset.state;
     };
     const desk = $("desktop");
-    // the desktop area in page px; on big screens the page is CSS-zoomed (globals.css), so this is smaller than innerWidth
     const area = () => {
       const W = desk.offsetWidth;
       return { W, H: desk.offsetHeight, left: W <= 1100 ? 104 : 120 };
     };
-    // pointer events and getBoundingClientRect report screen px; divide by this to get page px
     const zoom = () => desk.getBoundingClientRect().width / desk.offsetWidth || 1;
     const fits = (w: HTMLElement, l: number, t: number) => {
       const { W, H } = area();
       return l + w.offsetWidth <= W - 8 && t + w.offsetHeight <= H - 8;
     };
 
-    // would window w at (l, t) overlap the open window with this id?
     const covers = (w: HTMLElement, l: number, t: number, id: string) => {
       const o = $(id);
       return (
@@ -80,7 +71,6 @@ export function useWindowManager() {
     function clamp(w: HTMLElement) {
       if (mode === "phone" || !isOpen(w)) return;
       const { W, H } = area();
-      // a window resized on a bigger screen shrinks back to fit a smaller one
       if (w.style.width && w.offsetWidth > W - 8) w.style.width = Math.max(MIN_W, W - 8) + "px";
       if (w.style.height && w.offsetHeight > H - 8) w.style.height = Math.max(MIN_H, H - 8) + "px";
       place(
@@ -103,14 +93,12 @@ export function useWindowManager() {
       }
     }
 
-    // where a newly opened window should appear: project apps beside the folder, skills under about
     function placeNew(w: HTMLElement) {
       const { W, H, left } = area();
       const p = $("projects");
       const a = $("about");
       let spot: [number, number];
       if (w.id.startsWith("p-") && isOpen(p)) {
-        // keep the folder's tiles visible: below the folder if there's room, otherwise shifted right
         const k = cascade++ % 4;
         const below: [number, number] = [p.offsetLeft, p.offsetTop + p.offsetHeight + 16];
         spot =
@@ -155,8 +143,6 @@ export function useWindowManager() {
       }
     }
 
-    // stack windows top to bottom, measuring each one; a window that would not fully fit above the
-    // taskbar is left closed instead of overlapping (the taskbar email link covers contact)
     function stack(items: [id: string, x: number, width?: number][], top: number) {
       const { H } = area();
       const GAP = 18;
@@ -178,7 +164,6 @@ export function useWindowManager() {
       }
     }
 
-    // default arrangement for each screen size
     function arrange() {
       wins.forEach((w) => {
         setOpen(w, false);
@@ -193,8 +178,6 @@ export function useWindowManager() {
       }
       const { W, left } = area();
       if (mode === "desktop") {
-        // two columns: about + skills on the left, projects + contact on the right
-        // staggered tops look relaxed on tall screens; on short ones both columns move up together
         const bx = Math.min(620, W - 470);
         const desk = (topL: number, topR: number) => {
           wins.forEach((w) => setOpen(w, false));
@@ -206,11 +189,9 @@ export function useWindowManager() {
       } else {
         const ww = Math.min(440, W - left - 24);
         if (W - left >= ww * 2 + 36) {
-          // ipad landscape: side by side
           stack([["about", left, ww], ["skills", left, ww]], 16);
           stack([["projects", left + ww + 24, ww], ["contact", left + ww + 24, 320]], 16);
         } else {
-          // ipad portrait: one column with a staggered x so it still feels like a desktop
           stack([["about", left, ww], ["projects", W - ww - 16, ww], ["contact", W - 336, 320]], 16);
         }
       }
@@ -218,7 +199,6 @@ export function useWindowManager() {
       renderTasks();
     }
 
-    // re-flow the default layout on resize/rotation until the visitor has arranged things themselves
     function onResize() {
       const m = modeOf();
       document.body.dataset.mode = m;
@@ -287,7 +267,6 @@ export function useWindowManager() {
       { signal },
     );
 
-    // drag windows by their title bar (mouse, pen or finger) everywhere except phones
     document.querySelectorAll<HTMLElement>(".titlebar").forEach((bar) => {
       bar.addEventListener(
         "pointerdown",
@@ -317,7 +296,6 @@ export function useWindowManager() {
       );
     });
 
-    // resize windows from any edge or corner; the dragged edges move, the opposite ones stay put
     document.querySelectorAll<HTMLElement>("[data-resize]").forEach((handle) => {
       handle.addEventListener(
         "pointerdown",
@@ -393,7 +371,6 @@ export function useWindowManager() {
       else delete tip.dataset.below;
       tip.style.left = x + "px";
       tip.style.top = (below ? r.bottom + 10 : r.top - th - 10) + "px";
-      // keep the arrow pointing at the logo even when the label is nudged away from a screen edge
       const ax = r.left + r.width / 2 - x;
       tip.style.setProperty("--ax", ax + "px");
       tip.style.setProperty("--ox", ax + "px");
@@ -406,7 +383,6 @@ export function useWindowManager() {
     }
     wins.forEach((w) => w.addEventListener("animationend", positionTip, { signal }));
 
-    // skills: logos or a plain list; the list stays findable with Ctrl+F (hidden="until-found")
     const logosView = $("skill-logos");
     const listView = $("skill-list");
     const segButtons = [...document.querySelectorAll<HTMLElement>("[data-view]")];
@@ -420,7 +396,6 @@ export function useWindowManager() {
       try {
         localStorage.setItem(SKILLS_VIEW_KEY, v);
       } catch {}
-      // the list is taller than the logos: lift the window so it doesn't slide under the taskbar
       const w = $("skills");
       if (mode !== "phone" && isOpen(w)) {
         const { H } = area();
@@ -430,7 +405,6 @@ export function useWindowManager() {
         }
       }
     }
-    // the list is server-rendered collapsed; from here on hidden="until-found" collapses it
     listView.setAttribute("hidden", "until-found");
     delete listView.dataset.collapsed;
     segButtons.forEach((b) =>
@@ -441,7 +415,6 @@ export function useWindowManager() {
       if (localStorage.getItem(SKILLS_VIEW_KEY) === "list") setView("list");
     } catch {}
 
-    // one tab stop per logo group; arrow keys, Home and End move between logos
     document.querySelectorAll<HTMLElement>("#skill-logos ul").forEach((list) => {
       const items = [...list.querySelectorAll<HTMLElement>("[data-tip]")];
       items.forEach((b, i) => (b.tabIndex = i ? -1 : 0));
@@ -496,7 +469,6 @@ export function useWindowManager() {
     tick();
     const clockTimer = setInterval(tick, 30000);
     onResize();
-    // fonts change window heights; re-run the default layout once they're in
     document.fonts?.ready.then(() => {
       if (!signal.aborted && !userArranged) arrange();
     });

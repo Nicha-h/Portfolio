@@ -18,7 +18,6 @@ const dockButton =
 const quickLink =
   "flex-none no-underline text-ink text-[13px] border-2 border-edge rounded-[6px] bg-sun px-2.5 py-[3px] hover:bg-white";
 
-/** The desktop chrome (status bar, taskbar, dock, tooltip) around the server-rendered windows. */
 export default function Desktop({ children }: { children: ReactNode }) {
   const { tasks, topId, clock, tipRef, focusTask } = useWindowManager();
 

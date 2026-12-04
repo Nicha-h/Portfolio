@@ -4,15 +4,11 @@ import ticktaskShot from "@/assets/projects/ticktask.png";
 
 export type WindowTheme = "default" | "alt" | "mint";
 
-/** Pixel icon shown at the start of a project badge */
 export type BadgeIcon = "medalBronze" | "medalSilver" | "star" | "dot";
 
 export interface PortfolioProject {
-  /** Window element id, also used by data-open */
   id: string;
-  /** Label for the taskbar button */
   taskTitle: string;
-  /** Text in the window's title bar */
   barLabel: string;
   closeLabel: string;
   theme: WindowTheme;
@@ -21,11 +17,8 @@ export interface PortfolioProject {
   badge: { icon: BadgeIcon; text: string; link?: { href: string; label: string } };
   bullets: string[];
   chips: string[];
-  /** Snapshot of the app, shown at the top of the project window */
   screenshot?: { src: StaticImageData; alt: string };
-  /** Tile in the projects/ folder window */
   folder: { name: string; lines: [string, string] };
-  /** Row in the phone home screen's "recent projects" widget */
   recent: { name: string; summary: string };
 }
 

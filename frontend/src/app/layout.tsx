@@ -82,7 +82,7 @@ const noScriptCss = `
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${pixelify.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${pixelify.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
         <noscript dangerouslySetInnerHTML={{ __html: `<style>${noScriptCss}</style>` }} />
       </head>

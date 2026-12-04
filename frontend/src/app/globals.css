@@ -83,10 +83,12 @@
   }
   /* The design is sized in px for laptop screens; scale it up on big monitors so it doesn't look tiny.
      1.25 on a 1080p monitor gives the same layout as a 1080p laptop at Windows' 125% scaling.
-     useWindowManager measures the zoomed page, so dragging and placement keep working. */
+     useWindowManager measures the zoomed page, so dragging and placement keep working.
+     --zoom lets vw/dvh sizes (which ignore zoom) be divided back down to page px. */
   @media (min-width: 1600px) and (min-height: 820px) {
     html {
       zoom: 1.125;
+      --zoom: 1.125;
     }
     body {
       height: calc(100dvh / 1.125);
@@ -95,6 +97,7 @@
   @media (min-width: 1840px) and (min-height: 880px) {
     html {
       zoom: 1.25;
+      --zoom: 1.25;
     }
     body {
       height: calc(100dvh / 1.25);
@@ -103,6 +106,7 @@
   @media (min-width: 2400px) and (min-height: 1200px) {
     html {
       zoom: 1.6;
+      --zoom: 1.6;
     }
     body {
       height: calc(100dvh / 1.6);

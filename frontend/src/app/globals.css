@@ -12,7 +12,7 @@
 }
 
 @theme inline {
-  --font-pixel: var(--font-dogica), monospace;
+  --font-pixel: var(--font-pixelify), monospace;
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 }
 

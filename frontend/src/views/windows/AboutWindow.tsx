@@ -8,7 +8,7 @@ export default function AboutWindow() {
   return (
     <Window id="about" taskTitle="about.txt" barLabel="about.txt" closeLabel="close about">
       <WindowHeading className="text-[30px] leading-[1.05] mb-1 @max-[340px]:text-[25px] @min-[640px]:text-[36px]">
-        Hi, i&apos;m {profile.shortName} <Slime className="align-[-5px]" />
+        hi, i&apos;m {profile.shortName} <Slime className="align-[-5px]" />
       </WindowHeading>
       <p className="font-bold text-[14px] text-soft mb-[10px]">
         {profile.name} · CS student · backend &amp; full-stack

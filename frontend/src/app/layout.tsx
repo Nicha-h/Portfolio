@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Pixelify_Sans } from "next/font/google";
+import { DM_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { profile, siteUrl } from "@/models/profile";
 import "./globals.css";
 
-const pixelify = Pixelify_Sans({
-  variable: "--font-pixelify",
-  subsets: ["latin"],
-  weight: ["400", "600"],
+const dogica = localFont({
+  variable: "--font-dogica",
+  src: [
+    { path: "./fonts/dogicapixel.ttf", weight: "400" },
+    { path: "./fonts/dogicapixelbold.ttf", weight: "700" },
+  ],
+  declarations: [{ prop: "size-adjust", value: "75%" }],
 });
 
 const dmSans = DM_Sans({
@@ -81,7 +85,7 @@ const noScriptCss = `
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${pixelify.variable} ${dmSans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${dogica.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
         <noscript dangerouslySetInnerHTML={{ __html: `<style>${noScriptCss}</style>` }} />
       </head>

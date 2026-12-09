@@ -81,6 +81,7 @@ export function useWindowManager() {
     }
 
     function renderTasks() {
+      wins.forEach((w) => w.toggleAttribute("data-active", mode !== "phone" && w === topWin));
       setTasks(wins.filter(isOpen).map((w) => ({ id: w.id, title: w.dataset.title ?? w.id })));
       setTopId(topWin?.id ?? null);
     }

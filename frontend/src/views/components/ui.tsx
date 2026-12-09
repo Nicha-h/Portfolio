@@ -1,15 +1,24 @@
 import type { ReactNode } from "react";
-import PixelIcon from "./PixelIcon";
-import type { PixelIconName } from "./pixelIcons";
+import type { BadgeIcon } from "@/models/portfolio";
+import PixelArt from "./PixelArt";
+
+const badgeArt: Record<BadgeIcon, string> = {
+  star: "/star/star.svg",
+  dot: "/dot/dot.svg",
+  medalBronze: "/medal/bronze.svg",
+  medalSilver: "/medal/silver.svg",
+};
 
 export function WindowHeading({ className = "text-[20px] mb-1", children }: { className?: string; children: ReactNode }) {
   return <h2 className={`font-pixel font-semibold ${className}`}>{children}</h2>;
 }
 
-export function Badge({ icon, children }: { icon: PixelIconName; children: ReactNode }) {
+export function Badge({ icon, children }: { icon: BadgeIcon; children: ReactNode }) {
   return (
-    <span className="inline-block font-pixel text-[13px] bg-sun border-2 border-edge rounded-[6px] px-2 py-px my-1.5 [&_a]:text-ink">
-      <PixelIcon name={icon} className="mr-1 align-[-3px]" />
+    <span
+      className={`inline-block font-pixel text-[13px] ${icon === "star" ? "bg-white" : "bg-sun"} border-2 border-edge rounded-[6px] px-2 py-px my-1.5 [&_a]:text-ink`}
+    >
+      <PixelArt src={badgeArt[icon]} className="mr-1 align-[-3px]" />
       {children}
     </span>
   );

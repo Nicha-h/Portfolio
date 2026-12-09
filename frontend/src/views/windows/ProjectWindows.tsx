@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Fragment } from "react";
 import { projects, type PortfolioProject } from "@/models/portfolio";
-import PixelIcon from "../components/PixelIcon";
+import { FolderIcon } from "../components/PixelArt";
 import Window from "../components/Window";
 import { Badge, Bullets, Chips, WindowHeading } from "../components/ui";
 
@@ -14,10 +14,10 @@ export function ProjectsFolderWindow() {
           <button
             key={project.id}
             data-open={project.id}
-            className="text-left border-2 border-edge rounded-[10px] bg-white p-3 cursor-pointer font-sans text-ink shadow-3 hover:bg-haze motion-safe:transition-transform motion-safe:duration-100 motion-safe:ease-[ease] motion-safe:hover:-translate-x-px motion-safe:hover:-translate-y-px phone:p-3.5"
+            className="group text-left border-2 border-edge rounded-[10px] bg-white p-3 cursor-pointer font-sans text-ink shadow-3 hover:bg-haze motion-safe:transition-transform motion-safe:duration-100 motion-safe:ease-[ease] motion-safe:hover:-translate-x-px motion-safe:hover:-translate-y-px phone:p-3.5"
           >
-            <b className="block font-pixel text-[16px] font-semibold">
-              <PixelIcon name="folder" className="mr-1 align-[-3px]" />
+            <b className="flex items-center gap-2 font-pixel text-[16px] font-semibold mb-1">
+              <FolderIcon size={32} className="shrink-0" />
               {project.folder.name}
             </b>
             {project.folder.lines.map((line) => (

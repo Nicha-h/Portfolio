@@ -1,13 +1,14 @@
 import { profile } from "@/models/profile";
 import Window from "../components/Window";
-import PixelIcon from "../components/PixelIcon";
+import { ResumeIcon } from "../components/PixelArt";
+import Slime from "../components/Slime";
 import { Badge, WindowHeading } from "../components/ui";
 
 export default function AboutWindow() {
   return (
     <Window id="about" taskTitle="about.txt" barLabel="about.txt" closeLabel="close about">
       <WindowHeading className="text-[30px] leading-[1.05] mb-1 @max-[340px]:text-[25px] @min-[640px]:text-[36px]">
-        hi, i&apos;m {profile.shortName} <PixelIcon name="smile" size={32} className="align-[-5px]" />
+        Hi, i&apos;m {profile.shortName} <Slime className="align-[-5px]" />
       </WindowHeading>
       <p className="font-bold text-[14px] text-soft mb-[10px]">
         {profile.name} · CS student · backend &amp; full-stack
@@ -24,7 +25,7 @@ export default function AboutWindow() {
           data-open="resume"
           className="inline-block my-1.5 font-pixel text-[13px] text-ink bg-white border-2 border-edge rounded-[6px] px-2.5 py-0.5 cursor-pointer shadow-2 hover:bg-cream"
         >
-          <PixelIcon name="document" className="mr-1 align-[-3px]" />open my full resume
+          <ResumeIcon className="mr-1 align-[-3px]" />open my full resume
         </button>
       </div>
       <p>

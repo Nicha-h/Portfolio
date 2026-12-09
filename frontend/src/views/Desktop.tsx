@@ -3,8 +3,8 @@
 import type { ReactNode } from "react";
 import { useWindowManager } from "@/controllers/useWindowManager";
 import { profile } from "@/models/profile";
-import { apps } from "./components/HomeScreen";
-import PixelIcon from "./components/PixelIcon";
+import { AppIcon, apps } from "./components/HomeScreen";
+import { ContactIcon, DotIcon, FlowerIcon, HomeIcon } from "./components/PixelArt";
 
 const dockBg: Record<string, string> = {
   about: "bg-sun",
@@ -14,9 +14,9 @@ const dockBg: Record<string, string> = {
   contact: "bg-sky",
 };
 const dockButton =
-  "w-12 h-12 border-2 border-edge rounded-[14px] text-[24px] cursor-pointer shadow-2 text-ink active:translate-x-0.5 active:translate-y-0.5 active:shadow-none";
+  "group w-12 h-12 border-2 border-edge rounded-[14px] text-[24px] cursor-pointer shadow-2 text-ink active:translate-x-0.5 active:translate-y-0.5 active:shadow-none";
 const quickLink =
-  "flex-none no-underline text-ink text-[13px] border-2 border-edge rounded-[6px] bg-sun px-2.5 py-[3px] hover:bg-white";
+  "group flex-none no-underline text-ink text-[13px] border-2 border-edge rounded-[6px] bg-sun px-2.5 py-[3px] hover:bg-white";
 
 export default function Desktop({ children }: { children: ReactNode }) {
   const { tasks, topId, clock, tipRef, focusTask } = useWindowManager();
@@ -29,7 +29,7 @@ export default function Desktop({ children }: { children: ReactNode }) {
       >
         <span>{clock}</span>
         <span className="flex items-center gap-1">
-          <PixelIcon name="dot" />
+          <DotIcon />
           open to work
         </span>
       </div>
@@ -47,7 +47,7 @@ export default function Desktop({ children }: { children: ReactNode }) {
           aria-label="open about"
           className="font-pixel text-[15px] border-2 border-edge rounded-[8px] bg-bar2 text-ink px-3 py-1 cursor-pointer shadow-2"
         >
-          <PixelIcon name="flower" className="mr-1 align-[-3px]" />
+          <FlowerIcon size={20} className="mr-1 align-[-5px]" />
           {profile.shortName.toLowerCase()}
         </button>
         <div role="group" aria-label="open windows" className="tasks flex gap-1.5 flex-1 overflow-x-auto p-1">
@@ -67,7 +67,7 @@ export default function Desktop({ children }: { children: ReactNode }) {
           ))}
         </div>
         <a className={quickLink} href={`mailto:${profile.email}`}>
-          <PixelIcon name="envelope" className="mr-1 align-[-3px]" />
+          <ContactIcon className="mr-1 align-[-3px]" />
           <span className="narrow:hidden">{profile.email}</span>
           <span className="hidden narrow:inline">email me</span>
         </a>
@@ -84,11 +84,11 @@ export default function Desktop({ children }: { children: ReactNode }) {
         className="dock hidden phone:flex fixed left-3 right-3 bottom-[calc(12px+env(safe-area-inset-bottom))] h-[72px] bg-[rgba(255,253,247,.9)] backdrop-blur-[10px] border-2 border-edge rounded-[22px] shadow-4 justify-around items-center z-[10001]"
       >
         <button data-home aria-label="home" className={`${dockButton} bg-white`}>
-          <PixelIcon name="home" size={32} />
+          <HomeIcon size={32} />
         </button>
         {apps.map((app) => (
           <button key={app.id} data-open={app.id} aria-label={app.id} className={`${dockButton} ${dockBg[app.id]}`}>
-            <PixelIcon name={app.icon} size={32} />
+            <AppIcon icon={app.icon} />
           </button>
         ))}
       </nav>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { profile } from "@/models/profile";
-import PixelIcon from "../components/PixelIcon";
+import { DownloadIcon } from "../components/PixelArt";
 import Window from "../components/Window";
 import { Bullets, WindowHeading } from "../components/ui";
 
@@ -62,9 +62,9 @@ export default function ResumeWindow() {
           href={profile.resumePdf}
           target="_blank"
           rel="noopener"
-          className="flex-none no-underline font-pixel text-[13px] text-ink bg-cream border-2 border-edge rounded-[6px] px-2.5 py-[3px] shadow-2 hover:bg-white"
+          className="group flex-none no-underline font-pixel text-[13px] text-ink bg-cream border-2 border-edge rounded-[6px] px-2.5 py-[3px] shadow-2 hover:bg-white"
         >
-          <PixelIcon name="download" className="mr-1 align-[-3px]" />PDF
+          <DownloadIcon className="mr-1 align-[-3px]" />PDF
         </a>
       </div>
 
